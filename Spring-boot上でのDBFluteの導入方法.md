@@ -26,8 +26,9 @@
 を追加する。
 
 2. Spring bootのアプリケーション設定
+
 DBFluteの設定とは別にSpringがアクセスするデータソースの設定(接続先、DBのユーザ名、DBのパスワード)を行う。
-https://github.com/dbflute-example/dbflute-example-on-springboot/blob/master/src/main/resources/application.properties を参考にしつつ
+[久保さんが作成したサンプル](https://github.com/dbflute-example/dbflute-example-on-springboot/blob/master/src/main/resources/application.properties) を参考にしつつ
 resources/application.properties を設定する。
 
 MySQLを使う場合はこんな感じに。
@@ -63,9 +64,10 @@ spring.datasource.password =
 ```
 
 3. DIの設定
-http://dbflute.seasar.org/ja/environment/setup/injection.html#spring
-にある通り、Genreateタスクで自動生成されるDI設定クラス DBFluteBeansJavaConfig を、アプリケーションでコンポーネントを初期化するときに、一緒にこのクラスを組み込むことでDBFluteの各種コンポーネントのDIが可能になる。
-これは初めに作成したApplicationクラスの宣言前に
+
+[セットアップ - DI環境の調整 | DBFlute](http://dbflute.seasar.org/ja/environment/setup/injection.html#spring)
+にある通り、Genreateタスクで自動生成されるDI設定クラス DBFluteBeansJavaConfig をアプリケーションでコンポーネントを初期化するときに一緒にこのクラスを組み込むことで、DBFluteの各種コンポーネントのDIが可能になる。
+これはおそらく皆が初めに作成したApplicationクラスの宣言前に
 ```
 @Import(DBFluteBeansJavaConfig.class)
 ```
